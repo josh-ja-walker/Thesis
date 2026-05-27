@@ -286,6 +286,135 @@ This scan conversion operation transforms each fragment (or pixel candidate) int
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\chapter{Bindings}
+
+This section will outline the process of generating bindings, allowing the execution of native C code directly in Scala. It will discuss the aims of an ideal set of bindings, and how those properties influence the decision as to which graphics library to rely upon for the project. The objectives will then be evaluated with respect to the finished set of bindings.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Introduction}
+
+A binding is an application programming interface that provides access to a library from within a non-native programming language. Bindings can either be \textit{direct} -- i.e., a syntactic mapping from one language to another, preserving naming schemes and structures -- or \textit{abstract}, in which the semantics of the library are best replicated using the appropriate representations for the target language's paradigm. \autocite{david_emery_standards_2015}
+
+A common use-case for bindings is accessing the wealth of C libraries from a variety of more accessible high-level languages. The C header system documents publicly accessible functions and type definitions, and as such is a valuable resource for automating binding generation. 
+Many graphics libraries (cairo, GTK, OpenGL suite, etc.) are native to C -- to access their functionality within Scala, an emblematic set of C bindings will be required to access the library.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Possible Libraries}
+
+There are an array of libraries available for manipulating graphics - many of them have been discussed earlier in relation to background knowledge required for the reading of this thesis. 
+
+\paragraph{OpenGL} As an API specification, the implementation of OpenGL is unspecified and at the discretion of hardware developers. Conventionally, a collection of helper C libraries are used to access the hardware functions and facilate graphics programming. These will be referred to as the OpenGL suite throughout this paper. 
+
+Some of the benefits of utilising the OpenGL suite stem from its broad specification: adoptability of OpenGL across hardware platforms is extremely high, with OpenGL 4.6 securing hardware and driver support from AMD, Intel and Nvidia GPUs (CITE). Whilst Apple deprecated OpenGL as of macOS 10.14, OpenGL 4.1 is still supported via a proprietary library which performs the translation to Apple's proprietary graphics library Metal (CITE). Microsoft's recent Windows 11 OS release for Arm hardware added support for OpenGL 3.3 on top of its native DirectX 12 graphics suite (cite).
+
+The documentation for OpenGL is great and varied. 
+
+OpenGL is no longer in active development; it will inevitably wane in support and adoption as hardware developers begin supporting next-generation graphics libraries.
+
+
+\paragraph{Vulkan} OpenGL is no longer in active development; it has been deprecated by Khronos Group in favour of Vulkan -- a low-level graphics API with closer hardware manipulation than OpenGL which aims to unify OpenGL and OpenGL ES.
+
+
+
+GLUT (OpenGL Utility Toolkit) is the commonly used library for platform-agnostic GUI features such as popup menus and window management. It also support user input such as keyboard and joystick support. This helps developers avoid specialising in differing platform-specific GUI stacks. The open-source alternative \textit{freeglut} is widely used. \autocite{mark_segal_opengl_2022}
+
+
+\paragraph{OpenGL Extensions}{ One of the major benefits of OpenGL is its wide compatibility; as hardware developers continue to innovate, they may contribute to the OpenGL API through its extension mechanism. This allows OpenGL to maintain a standard whilst supporting advanced functionality. Each extension method is specified with a prefix, corresponding to the developer; common extension prefixes are \verb|SGI_| (Silicon Graphics), \verb|WGL_| (Microsoft) and \verb|NV_| (NVIDIA). \autocite{mark_segal_opengl_2022} }
+
+
+GLEW (OpenGL Extension Wrangler Library) manages OpenGL extensions, initialising the required function pointers and included required constants, typedefs, etc. as defined by the extension.
+
+GLAD is an alternative to GLEW which generates the required loader files from the specified required extensions -- it is not able to detect extensions used at runtime. This has the benefit of slightly faster compile times and runtime initialization. \autocite{david_herberth_glad_2019}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{sn-bindgen}
+
+There are 
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{sn-bindgen}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \chapter{Related Work}
 
 This section studies graphical APIs and libraries to perform rendering and utilising staged metaprogramming  
